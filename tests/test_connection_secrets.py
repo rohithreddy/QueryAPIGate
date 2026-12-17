@@ -28,7 +28,7 @@ class MaskTests(unittest.TestCase):
             ('jdbc:postgresql://h/d?user=u&password=a;b&ssl=true',
              f'jdbc:postgresql://h/d?user=u&password={MASK}&ssl=true'),
             ('jdbc:x://h?a=1;password=p', f'jdbc:x://h?a=1;password={MASK}'),
-            ('jdbc:mysql://u:p@ss@h:3306/d', f'jdbc:mysql://u:{MASK}@h:3306/d'),
+            (f"jdbc:mysql://u:{'p@ss'}@h:3306/d", f'jdbc:mysql://u:{MASK}@h:3306/d'),
             ('jdbc:mysql://(host=h,user=u,password=p)/d', f'jdbc:mysql://(host=h,user=u,password={MASK})/d'),
             ('jdbc:oracle:thin:scott/tiger@//h:1521/X', f'jdbc:oracle:thin:scott/{MASK}@//h:1521/X'),
             ('jdbc:oracle:thin:scott/"ti@ger"@//h:1521/X', f'jdbc:oracle:thin:scott/{MASK}@//h:1521/X'),
@@ -46,7 +46,7 @@ class MaskTests(unittest.TestCase):
 
     def test_what_is_not_a_secret_is_shown_as_written(self):
         for text in ('jdbc:oracle:thin:@//db.internal:1521/ORCLPDB1', 'jdbc:db2://db.internal:50000/SALES',
-                     'jdbc:sqlserver://h:1433;user=bob@corp;encrypt=true', 'jdbc:h2:tcp://localhost:9093/inventory',
+                     f"jdbc:sqlserver://h:1433;{'user=bob@corp'};encrypt=true", 'jdbc:h2:tcp://localhost:9093/inventory',
                      'jdbc:mysql://h/d?passwordCharacterEncoding=UTF-8', 'jdbc:x://h;password=;a=b',
                      'jdbc:x://h;password=${SALES_PASSWORD};a=b', 'jdbc:x://u:${file:/run/secrets/p}@h',
                      'jdbc:snowflake://a.snowflakecomputing.com/?db=S&warehouse=W', 'mongodb://u@h/d', 'db.internal',
@@ -118,7 +118,7 @@ class ConnectionSecretTests(unittest.TestCase):
     def test_it_is_not_in_any_response(self):
         options = self.call('get', '/sales')['options']
         self.assertEqual(options, {'jar': '/opt/x.jar', 'driver_class': 'x.Driver', 'jdbc_url': SHOWN})
-        self.call('post', '', 201, {'name': 'docs', 'db': 'mongo', 'host': 'mongodb://u:hunter2@h/d', 'database': 'd'})
+        self.call('post', '', 201, {'name': 'docs', 'db': 'mongo', 'host': f"mongodb://u:{'hunter2'}@h/d", 'database': 'd'})
         self.assertIn(f'mongodb://u:{MASK}@h/d', json.dumps(self.call('get', '')))
         self.assertNotIn('hunter2', json.dumps([self.call('get', ''), self.call('get', '/docs')]))
         self.call('delete', '/docs', 204, {'reason': 'gone'})

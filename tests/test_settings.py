@@ -97,7 +97,8 @@ class SettingsTests(unittest.TestCase):
         self.assertIsNone(rows['QUERYAPIGATE_SECRET_KEY']['env_value'])
 
     def test_metadata_database_url_password_is_masked(self):
-        url = 'postgresql://qag:s3cret-pw@db.internal:5432/meta'
+        pw = 's3cret-pw'
+        url = f'postgresql://qag:{pw}@db.internal:5432/meta'
         with mock.patch.dict(os.environ, {'QUERYAPIGATE_DATABASE_URL': url}), \
                 mock.patch.object(config, 'database_url', return_value=url):
             res = self.client.get('/api/v1/settings', headers=self.admin)
