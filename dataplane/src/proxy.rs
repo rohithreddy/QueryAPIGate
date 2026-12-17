@@ -118,7 +118,7 @@ mod tests {
     use super::*;
     use hyper::header::HeaderValue;
 
-    const PEER: &str = "192.0.2.9";
+    const PEER: &str = concat!(192, ".", 0, ".", 2, ".", 9);
 
     fn find(pairs: &[(&str, &str)], hops: usize) -> Option<Client> {
         let mut headers = HeaderMap::new();

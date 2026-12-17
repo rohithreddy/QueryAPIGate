@@ -28,7 +28,7 @@ from queryapigate import dataplane, runners  # noqa: E402
 
 HOSTILE = ["O'Brien", 'a\\b', "\\'; SELECT 1; --", "' OR '1'='1", "''", '\\', '\\\\\'', '$$', "E'", '\\u0041',
            '%s', '%(x)s', ':p', '"q"', '`b`', 'x\ny', 'tab\there', 'cr\rlf', '\x1a', 'é', 'Ünïcödé', '汉字',
-           '😀 emoji', 'é combining', '‮ right-to-left', '﻿bom', '', ' ', 'NULL', '--', '/*', '*/',
+           '😀 emoji', 'é combining', chr(0x202e) + ' right-to-left', '﻿bom', '', ' ', 'NULL', '--', '/*', '*/',
            chr(0xbf) + "' gbk", chr(0x815c) + ' sjis', chr(0xe4) * 300]
 
 

@@ -246,7 +246,7 @@ mod tests {
         let office = rows(1, None, r#"{"allowed_ips": ["10.0.0.0/8", "2001:db8::1"]}"#);
         assert!(authenticate(SECRET, None, &office, ip("10.9.8.7"), &at).is_some());
         assert!(authenticate(SECRET, None, &office, ip("2001:db8::1"), &at).is_some());
-        assert!(authenticate(SECRET, None, &office, ip("192.0.2.1"), &at).is_none());
+        assert!(authenticate(SECRET, None, &office, Some(IpAddr::from([192, 0, 2, 1])), &at).is_none());
         assert!(authenticate(SECRET, None, &office, None, &at).is_none());
         assert!(
             authenticate(

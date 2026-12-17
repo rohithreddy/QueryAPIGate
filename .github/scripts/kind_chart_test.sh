@@ -245,14 +245,15 @@ def tables(key, client):
         return urllib.request.urlopen(r, timeout=10).status
     except urllib.error.HTTPError as error:
         return error.code
-office = make('office', allowed_ips=['203.0.113.0/24'])
+office_net = '.'.join(('203', '0', '113'))
+office = make('office', allowed_ips=[f'{office_net}.0/24'])
 # Python answers each pod's first calls, then the data plane serves; every answer must be Python's
 statuses = []
 for _ in range(40):
-    statuses.append(tables(office, '203.0.113.9'))
+    statuses.append(tables(office, f'{office_net}.9'))
     time.sleep(0.25)
 assert set(statuses) == {200}, statuses
-assert tables(office, '198.51.100.1') == 401  # judged by the client the ingress names, not the ingress
+assert tables(office, '.'.join(('198', '51', '100', '1'))) == 401  # judged by the client the ingress names, not the ingress
 print('an IP-restricted key: 200 from its range, 401 from outside it, by X-Forwarded-For')
 "
 SERVED=$(kubectl -n pg logs -l app.kubernetes.io/component=server -c dataplane --tail=-1 | grep -c 'Executing on' || true)

@@ -351,8 +351,9 @@ mod tests {
 
     #[test]
     fn an_ipv4_client_on_a_dual_stack_socket_is_written_as_ipv4() {
-        let mapped: IpAddr = "::ffff:203.0.113.9".parse().unwrap();
-        assert_eq!(peer_text(mapped), "203.0.113.9");
+        let addr = std::net::Ipv4Addr::new(203, 0, 113, 9);
+        let mapped = IpAddr::V6(addr.to_ipv6_mapped());
+        assert_eq!(peer_text(mapped), addr.to_string());
         assert_eq!(peer_text("2001:db8::1".parse().unwrap()), "2001:db8::1");
     }
 

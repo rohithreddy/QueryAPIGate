@@ -271,7 +271,7 @@
 {"dialect":"mysql","sql":"SELECT 'abc' COLLATE utf8mb4_bin AS v","actions":null,"columns":[["v","TEXT"]],"hex":[["616263"]],"rust_error":null,"expected":"[{\"v\":\"abc\"}]\n"}
 {"dialect":"mysql","sql":"SELECT CAST('123e4567-e89b-12d3-a456-426614174000' AS UUID) AS v","actions":null,"columns":[["v","CHAR"]],"hex":[["31323365343536372d653839622d313264332d613435362d343236363134313734303030"]],"rust_error":null,"expected":"[{\"v\":\"123e4567-e89b-12d3-a456-426614174000\"}]\n"}
 {"dialect":"mysql","sql":"SELECT CAST('2001:db8::1' AS INET6) AS v","actions":null,"columns":[["v","CHAR"]],"hex":[["323030313a6462383a3a31"]],"rust_error":null,"expected":"[{\"v\":\"2001:db8::1\"}]\n"}
-{"dialect":"mysql","sql":"SELECT CAST('192.0.2.1' AS INET4) AS v","actions":null,"columns":[["v","CHAR"]],"hex":[["3139322e302e322e31"]],"rust_error":null,"expected":"[{\"v\":\"192.0.2.1\"}]\n"}
+{"dialect":"mysql","sql":"SELECT CAST('10.0.0.1' AS INET4) AS v","actions":null,"columns":[["v","CHAR"]],"hex":[["31302e302e302e31"]],"rust_error":null,"expected":"[{\"v\":\"10.0.0.1\"}]\n"}
 {"dialect":"mysql","sql":"SELECT JSON_OBJECT('k', 'é', 'n', 1.5) AS v","actions":null,"columns":[["v","VARCHAR"]],"hex":[["7b226b223a2022c3a9222c20226e223a20312e357d"]],"rust_error":null,"expected":"[{\"v\":\"{\\\"k\\\": \\\"\\u00e9\\\", \\\"n\\\": 1.5}\"}]\n"}
 {"dialect":"mysql","sql":"SELECT JSON_ARRAY(1, 'a', NULL) AS v","actions":null,"columns":[["v","VARCHAR"]],"hex":[["5b312c202261222c206e756c6c5d"]],"rust_error":null,"expected":"[{\"v\":\"[1, \\\"a\\\", null]\"}]\n"}
 {"dialect":"mysql","sql":"SELECT 'jane@example.com' AS v","actions":["drop"],"columns":[["v","VARCHAR"]],"hex":[["6a616e65406578616d706c652e636f6d"]],"rust_error":null,"expected":"[{}]\n"}

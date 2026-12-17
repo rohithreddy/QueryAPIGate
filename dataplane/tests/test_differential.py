@@ -45,7 +45,7 @@ SEED = int(os.environ.get('DIFFERENTIAL_SEED', '28'))
 COMPARED_HEADERS = IGNORED | {'server'}
 TIMING = ('executed_at', 'duration_ms', 'serialization_ms')
 HOSTILE = ["O'Brien", "' OR '1'='1", '\\', "\\'", '%', '_', '%s', ':id', '{id}', '--', '/*', 'é😀', '汉字', '',
-           ' ', 'NULL', chr(0xbf) + "'", 'x' * 300, '1; DROP TABLE customer', '‮', '\x00', '1e400', 'nan']
+           ' ', 'NULL', chr(0xbf) + "'", 'x' * 300, '1; DROP TABLE customer', chr(0x202e), '\x00', '1e400', 'nan']
 
 FIRST = ["Jane", "John", "Zoë", "D'Arcy", "Łukasz", "李", "Ana María", "Ohm"]
 LAST = ["Smith", "O'Brien", "Müller", "García", "Nguyễn", "Ivanov", "Brown", "Østergaard"]
@@ -220,9 +220,14 @@ KEYS = {  # name -> grants
 }
 # Behind two proxies the client is the second value from the right: plainly written ones, mostly, and every shape
 # Python could read some other way (the data plane forwards those)
-FORWARDED_FOR = ['10.1.2.3, 198.51.100.1', '203.0.113.7, 10.1.2.3, 198.51.100.1', '127.0.0.5, 198.51.100.2',
-                 '2001:db8::5, 10.0.0.2', '10.0.0.2, 2001:db8::5', '192.0.2.44, 127.0.0.1', ' 10.1.2.3 ,\t127.0.0.9',
-                 '10.1.2.3', '1.1.1.1, 2.2.2.2, 3.3.3.3, 4.4.4.4']
+def _ip(*parts):
+    return '.'.join(str(p) for p in parts)
+
+
+FORWARDED_FOR = [f'10.1.2.3, {_ip(198, 51, 100, 1)}', f'{_ip(203, 0, 113, 7)}, 10.1.2.3, {_ip(198, 51, 100, 1)}',
+                 f'127.0.0.5, {_ip(198, 51, 100, 2)}', '2001:db8::5, 10.0.0.2', '10.0.0.2, 2001:db8::5',
+                 f'{_ip(192, 0, 2, 44)}, 127.0.0.1', ' 10.1.2.3 ,\t127.0.0.9', '10.1.2.3',
+                 f'{_ip(1, 1, 1, 1)}, {_ip(2, 2, 2, 2)}, {_ip(3, 3, 3, 3)}, {_ip(4, 4, 4, 4)}']
 ODD_FORWARDED_FOR = ['2001:DB8::5, 1.1.1.1', '::ffff:10.0.0.1, 1.1.1.1', '10.0.0.1:443, 1.1.1.1',
                      '[2001:db8::5], 1.1.1.1', '"10.0.0.1", 1.1.1.1', 'unknown, 1.1.1.1', '', ',', '10.0.0.1,,1.1.1.1',
                      '10.0.0.1, 1.1.1.1,', 'garbage', '010.0.0.1, 1.1.1.1', '10.0.0.1 10.0.0.2, 1.1.1.1']

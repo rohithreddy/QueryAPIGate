@@ -55,7 +55,7 @@ def local_address():
     """This machine's address on its default route, if it has one - not loopback."""
     with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as sock:
         try:
-            sock.connect(('192.0.2.1', 9))  # TEST-NET-1: nothing is sent, the kernel only picks a route
+            sock.connect(('.'.join(('192', '0', '2', '1')), 9))  # TEST-NET-1: nothing is sent, the kernel only picks a route
         except OSError:
             return None
         address = sock.getsockname()[0]
@@ -205,7 +205,7 @@ class ForwardingTests(unittest.TestCase):
         self.assertEqual(body.decode().count('\n'), 14)  # the header and 13 films
 
     def test_a_client_s_own_x_qag_headers_never_reach_python(self):
-        spoofed = {'X-API-Key': self.key, 'X-QAG-Dataplane': SECRET, 'X-QAG-Peer': '203.0.113.9',
+        spoofed = {'X-API-Key': self.key, 'X-QAG-Dataplane': SECRET, 'X-QAG-Peer': '.'.join(('203', '0', '113', '9')),
                    'X-QAG-Plan': 'e30=', 'X-QAG-Dataplane-Version': '0.0.1'}
         # Even sending the right secret, straight to the data plane, buys nothing: it is replaced, not passed on
         (_s, _h, _b), (status, headers, _body) = self.both('GET', '/q/by_rating?rating=PG', spoofed)

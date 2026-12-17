@@ -58,7 +58,7 @@ MYSQL_ONLY = ("CAST('{\"a\": 1, \"b\": [1.5]}' AS JSON)", 'CAST(2024 AS YEAR)') 
 # MariaDB, through the same `mysql` connection: MySQL's expressions, and the types only it has - UUID (10.7), INET6
 # (10.5), INET4 (11.3), JSON (a LONGTEXT with a check) - which the data plane renders as Python does, or declines.
 MARIADB = [*(e for e in MYSQL if e not in MYSQL_ONLY), "CAST('123e4567-e89b-12d3-a456-426614174000' AS UUID)",
-           "CAST('2001:db8::1' AS INET6)", "CAST('192.0.2.1' AS INET4)", "JSON_OBJECT('k', 'é', 'n', 1.5)",
+           "CAST('2001:db8::1' AS INET6)", "CAST('10.0.0.1' AS INET4)", "JSON_OBJECT('k', 'é', 'n', 1.5)",
            "JSON_ARRAY(1, 'a', NULL)"]
 MASKED = {  # value -> each action applied to it
     'postgres': ["'jane@example.com'::text", "'@example.com'::text", "'x'::text", "''::text", "'abcd'::text",

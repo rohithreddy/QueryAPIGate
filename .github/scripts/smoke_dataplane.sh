@@ -28,8 +28,13 @@ shared=(-e QUERYAPIGATE_API_KEY=smoke-admin-key -e "QUERYAPIGATE_DATAPLANE_SECRE
 docker run -d --name "$run-py" --network "$run" -p "127.0.0.1:$port:5000" "${shared[@]}" \
     -e QUERYAPIGATE_BIND=127.0.0.1:5001 "$image" >/dev/null
 for _ in $(seq 1 60); do
-    docker exec "$run-py" python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5001/health')" \
-        2>/dev/null && break
+    docker exec -i "$run-py" python - <<'PY' 2>/dev/null && break
+import http.client
+conn = http.client.HTTPConnection("127.0.0.1", 5001, timeout=3)
+conn.request("GET", "/health")
+resp = conn.getresponse()
+assert resp.status < 400
+PY
     sleep 1
 done
 docker run -d --name "$run-dp" --network "container:$run-py" "${shared[@]}" \

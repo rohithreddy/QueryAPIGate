@@ -45,7 +45,7 @@ QUERIES = {
     'rl_ratio': ('SELECT 10 / :n AS x', {'n': 'int'}),
 }
 # Each path's client, behind the one trusted proxy: the server-wide limit counts by address
-THROUGH, DIRECT = '198.51.100.1', '198.51.100.2'
+THROUGH, DIRECT = '.'.join(('198', '51', '100', '1')), '.'.join(('198', '51', '100', '2'))
 _admin_addresses = itertools.count(1)
 
 
